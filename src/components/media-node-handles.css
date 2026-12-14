@@ -1,0 +1,121 @@
+.media-node {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.media-node__content-layer {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.media-node__display-layer {
+  position: relative;
+  z-index: 2;
+}
+
+.media-node__title-layer {
+  position: relative;
+  z-index: 3;
+}
+
+.media-node__handle-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.media-node__handle-layer--hitboxes {
+  z-index: 4;
+}
+
+.media-node__handle-layer--buttons {
+  z-index: 5;
+}
+
+.media-node__handle-hitbox,
+.media-node__handle-button {
+  position: absolute;
+  border: none;
+  pointer-events: auto;
+}
+
+.media-node__handle-hitbox {
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  background: transparent;
+}
+
+.media-node__handle-button {
+  width: 18px;
+  height: 18px;
+  opacity: 0.84;
+  background: rgba(91, 100, 112, 0.56);
+  box-shadow: none;
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transition:
+    opacity 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.media-node:hover .media-node__handle-button,
+.media-node__handle-button:hover {
+  opacity: 0.98;
+  background: rgba(67, 74, 84, 0.72);
+}
+
+.media-node__handle-hitbox--left {
+  left: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.media-node__handle-hitbox--right {
+  right: -15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.media-node__handle-hitbox--top {
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.media-node__handle-hitbox--bottom {
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.media-node__handle-button--left {
+  left: -12px;
+  top: 50%;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.media-node__handle-button--right {
+  right: -12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.media-node__handle-button--top {
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.media-node__handle-button--bottom {
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(90deg);
+}

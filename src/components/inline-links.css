@@ -1,0 +1,2 @@
+.editable-node__content .inline-web-link, .diagram-document__text .inline-web-link { color: #3478bf; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; overflow-wrap: anywhere; }
+:root[data-theme='dark'] .editable-node__content .inline-web-link, :root[data-theme='dark'] .diagram-document__text .inline-web-link { color: #9bc7ff; }

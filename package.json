@@ -1,0 +1,49 @@
+{
+  "name": "refspace",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "npm@11.10.0",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc -b",
+    "build:client": "vite build",
+    "build": "npm run typecheck && npm run build:client",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:web": "npm run typecheck && npm run lint && npm run test && npm run build:client",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.13",
+    "html-to-image": "^1.11.13",
+    "nanoid": "^5.1.16",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-router-dom": "^7.18.2",
+    "reactflow": "^11.11.4",
+    "wavesurfer.js": "7.12.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/node": "^24.12.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.0",
+    "@vitest/coverage-v8": "^4.1.10",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "jsdom": "^29.1.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.56.1",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,38 @@
+.image-annotation-notes-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.image-annotation-notes-layer__draw-surface {
+  cursor: crosshair;
+  outline: none;
+  pointer-events: all;
+  touch-action: none;
+}
+
+.image-annotation-notes-layer--creating {
+  touch-action: none;
+}
+
+.image-annotation-notes-layer__badge {
+  cursor: pointer;
+  outline: none;
+  pointer-events: all;
+}
+
+.image-annotation-notes-layer__badge-ring {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.image-annotation-notes-layer__badge:hover .image-annotation-notes-layer__badge-ring,
+.image-annotation-notes-layer__badge:focus-visible .image-annotation-notes-layer__badge-ring,
+.image-annotation-notes-layer__note.is-selected .image-annotation-notes-layer__badge-ring {
+  opacity: 1;
+}

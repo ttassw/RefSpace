@@ -1,0 +1,88 @@
+.image-annotation-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.image-annotation-layer--editable {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: default;
+  outline: none;
+}
+
+.image-annotation-layer--rectangle,
+.image-annotation-layer--arrow { cursor: crosshair; }
+.image-annotation-layer--text { cursor: text; }
+.image-annotation-layer--select [data-annotation-id] { cursor: move; }
+.image-annotation-layer__selected text { text-decoration: underline; }
+
+.image-annotation-layer__handle {
+  fill: #fff;
+  stroke: #206fc2;
+  stroke-width: 2px;
+  cursor: grab;
+}
+
+.image-annotation-layer__handle[data-annotation-handle="top-left"],
+.image-annotation-layer__handle[data-annotation-handle="bottom-right"] { cursor: nwse-resize; }
+.image-annotation-layer__handle[data-annotation-handle="top-right"],
+.image-annotation-layer__handle[data-annotation-handle="bottom-left"] { cursor: nesw-resize; }
+
+.image-annotation-selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px;
+  color: #f5f7f9;
+  font-size: 13px;
+  background: rgba(28, 31, 36, .93);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 12px;
+}
+
+.image-annotation-selection--floating {
+  position: fixed;
+  z-index: 43;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.image-annotation-dialog {
+  box-sizing: border-box;
+  width: min(400px, calc(100% - 32px));
+  padding: 16px;
+  color: #f5f7f9;
+  background: #252a32;
+  border: 1px solid #495361;
+  border-radius: 16px;
+}
+
+.image-annotation-dialog::backdrop { background: rgba(18, 21, 25, .36); }
+.image-annotation-dialog label { display: grid; gap: 8px; }
+.image-annotation-dialog textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 90px;
+  padding: 10px;
+  border: 1px solid #576678;
+  border-radius: 8px;
+  background: #1e232a;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.image-annotation-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
